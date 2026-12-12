@@ -108,13 +108,13 @@
 }
 
 .sky-signs {
-  aspect-ratio: 246 / 440;
+  aspect-ratio: 258 / 440;
   /* Centred in the margin right of the content, but never further left than
      the content's edge: when the margin is narrow the block runs off the
      screen edge instead of hiding half a sign behind the dossier. */
   left: max(
     (var(--hero-left) + var(--hero-w) + 100%) / 2,
-    var(--hero-left) + var(--hero-w) + var(--sky-h) * 246 / 440 / 2
+    var(--hero-left) + var(--hero-w) + var(--sky-h) * 258 / 440 / 2
   );
 }
 
@@ -773,6 +773,11 @@ html.js:not(.booted) .attrs__bar::after {
 .sky-ring {
   fill: var(--cyan);
   filter: drop-shadow(0 0 4px var(--cyan));
+}
+
+.sky-slit {
+  fill: var(--cyan);
+  opacity: 0.6;
 }
 
 .sky-ring--dim {
