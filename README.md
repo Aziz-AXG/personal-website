@@ -24,9 +24,17 @@ Everything on the page is driven by JSON in `src/data/`:
 
 **Work history:** each position takes `start` / `end` as `"YYYY-MM"`. Set
 `end` to `null` for a current role. Tenure ("4 yrs 8 mos", counted inclusively
-like LinkedIn), the career timeline and the "years in the field" stat are all
+like LinkedIn), the career track and the "years in the field" stat are all
 computed from those dates in the visitor's browser, so they stay current
-without a redeploy.
+without a redeploy. Optional fields: `about` (one line on the company) and
+`modules` (named pieces of work, each with `name`, `venture` and `status`),
+which show as a grid on the contract card and as a stacked column over the
+contract on the career track.
+
+**Career track:** contracts are drawn as consecutive segments of one line, and
+every project in `projects.json` is plotted above it by `createdAt` (height
+by complexity, yellow when `featured`). Selecting a project marker opens its
+log; selecting a module jumps to its contract card.
 
 ## Layout
 
@@ -34,14 +42,17 @@ without a redeploy.
 src/
   app/            layout (fonts, boot head script), page composition, globals.css
   components/
-    fx/           boot loader, scramble text, reveal observer, skyline, ticker, barcode
+    fx/           boot loader, scramble/count-up text, reveal observer, reticle,
+                  card tilt, skyline, ticker, barcode
     hud/          top nav + mobile menu, live Baghdad clock, side rails
     sections/     hero, experience, stack, projects, contact, footer
     ui/           section header, brand icons
-  lib/            month math, client time hooks, boot-event helpers
+  lib/            month math, client time hooks, boot/reboot and app events,
+                  contract colours
   styles/         base tokens, fx, hud, hero, sections, projects, contact
 ```
 
 The boot sequence plays once per browser session (press any key to skip, or
-use "Reboot system" in the footer to replay it). All motion respects
+use "Reboot system" in the footer to replay it in place from the top). The
+targeting reticle and card tilt only run for mouse-style pointers. All motion respects
 `prefers-reduced-motion`, and the page stays fully readable without JavaScript.

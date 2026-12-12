@@ -1,5 +1,6 @@
 "use client";
 
+import { CountUp } from "@/components/fx/count-up";
 import { useNowMonth } from "@/lib/use-now";
 import { formatSpan, monthsInclusive } from "@/lib/time";
 
@@ -7,16 +8,18 @@ import { formatSpan, monthsInclusive } from "@/lib/time";
 export function YearsSince({
   start,
   serverNow,
+  delay,
 }: {
   start: string;
   serverNow: string;
+  delay?: number;
 }) {
   const now = useNowMonth(serverNow);
   const months = monthsInclusive(start, now);
   const years = Math.floor(months / 12);
   return (
     <>
-      {years}
+      <CountUp delay={delay} value={years} />
       {months % 12 ? <sup>+</sup> : null}
     </>
   );

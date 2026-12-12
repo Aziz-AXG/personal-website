@@ -5,6 +5,8 @@ import skills from "@/data/skills.json";
 import { monthKey } from "@/lib/time";
 import { BootLoader } from "@/components/fx/boot-loader";
 import { RevealObserver } from "@/components/fx/reveal-observer";
+import { Reticle } from "@/components/fx/reticle";
+import { TiltField } from "@/components/fx/tilt-field";
 import { Ticker } from "@/components/fx/ticker";
 import { Nav } from "@/components/hud/nav";
 import { SideRail } from "@/components/hud/side-rail";
@@ -27,6 +29,10 @@ export default function Home() {
     (min, position) => (position.start < min ? position.start : min),
     positions[0]?.start ?? serverNow,
   );
+  // Counted across every contract, past or present.
+  const ventures = positions
+    .filter((position) => position.tagLabel === "Ventures")
+    .reduce((sum, position) => sum + position.tags.length, 0);
   const openSource = projects.filter(
     (project) => project.visibility.trim().toLowerCase() === "public",
   ).length;
@@ -111,13 +117,14 @@ export default function Home() {
                 }
               : null
           }
+          availability={profile.availability}
           education={experience.education[0] ?? null}
           profile={profile}
           serverNow={serverNow}
           stats={{
             projects: projects.length,
             openSource,
-            ventures: current?.tags.length ?? 0,
+            ventures,
           }}
         />
 
@@ -136,6 +143,7 @@ export default function Home() {
         <Experience
           education={experience.education}
           positions={positions}
+          projects={projects}
           serverNow={serverNow}
         />
         <Stack loadout={skills.loadout} modules={skills.modules} />
@@ -146,6 +154,8 @@ export default function Home() {
       <Footer name={profile.name} year={renderedAt.getUTCFullYear()} />
 
       <RevealObserver />
+      <TiltField />
+      <Reticle />
       <div className="fx fx--vignette" aria-hidden="true" />
       <div className="fx fx--scan" aria-hidden="true" />
       <div className="fx fx--noise" aria-hidden="true" />

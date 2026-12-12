@@ -10,14 +10,9 @@ export function Footer({ name, year }: { name: string; year: number }) {
           <span className="brand__mark" aria-hidden="true">
             AXG
           </span>
-          <div>
-            <p>
-              © {year} {name}
-            </p>
-            <p className="foot__dim">
-              Built with Next.js · TypeScript · Tailwind CSS
-            </p>
-          </div>
+          <p>
+            © {year} {name}
+          </p>
         </div>
 
         <div className="foot__code" aria-hidden="true">

@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BOOT_EVENT, BOOT_STORAGE_KEY, prefersReducedMotion } from "@/lib/boot";
+import {
+  BOOT_EVENT,
+  BOOT_STORAGE_KEY,
+  REBOOT_EVENT,
+  prefersReducedMotion,
+} from "@/lib/boot";
 
 export type BootLine = { tag: string; text: string; status: string };
 
@@ -12,12 +17,25 @@ const EXIT_MS = 650;
 
 export function BootLoader({ lines }: { lines: BootLine[] }) {
   const [phase, setPhase] = useState<Phase>("boot");
+  // Bumped by the footer's reboot; re-runs the sequence and remounts the
+  // overlay so its CSS animations start from zero.
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    const replay = () => {
+      setPhase("boot");
+      setRun((count) => count + 1);
+    };
+    window.addEventListener(REBOOT_EVENT, replay);
+    return () => window.removeEventListener(REBOOT_EVENT, replay);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
     const timers: number[] = [];
 
     // Repeat visit: the head script already hid the overlay, just unmount it.
+    // (A reboot clears `booted` before bumping `run`, so it never lands here.)
     if (root.classList.contains("booted")) {
       timers.push(window.setTimeout(() => setPhase("done"), 0));
       return () => timers.forEach((id) => window.clearTimeout(id));
@@ -59,13 +77,14 @@ export function BootLoader({ lines }: { lines: BootLine[] }) {
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
     };
-  }, []);
+  }, [run]);
 
   if (phase === "done") return null;
 
   return (
     <div
       className={phase === "exit" ? "boot boot--exit" : "boot"}
+      key={run}
       role="status"
       aria-label="Loading portfolio"
     >

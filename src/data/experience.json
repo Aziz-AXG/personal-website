@@ -4,13 +4,46 @@
       "id": "baly",
       "code": "C-02",
       "company": "Baly",
+      "about": "Iraq's ride-hailing and delivery super-app",
       "role": "Front-End Developer",
       "start": "2026-08",
-      "end": null,
-      "summary": "Leading front-end for the Taxi Ops and Promoter ventures.",
+      "end": "2026-11",
+      "summary": "Owned front-end for the Taxi Ops and Promoter ventures.",
       "highlights": [
-        "Lead front-end development for Taxi Ops and Promoter, two ventures at Baly.",
-        "Develop and maintain the React.js applications behind both ventures."
+        "Owned front-end development in React for two Baly ventures, Taxi Ops and Promoter.",
+        "Built and shipped the Taxi Ops driver quality ticket system, used to raise and track quality issues with drivers."
+      ],
+      "modules": [
+        {
+          "name": "Driver quality ticket system",
+          "venture": "Taxi Ops",
+          "status": "Shipped"
+        },
+        {
+          "name": "Promoter setup panel",
+          "venture": "Promoter",
+          "status": "Shipped"
+        },
+        {
+          "name": "Promoter dashboards",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Sign-up and login flows",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Promoter panel",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Driver registration panel",
+          "venture": "Promoter",
+          "status": "Developed"
+        }
       ],
       "tagLabel": "Ventures",
       "tags": ["Taxi Ops", "Promoter"],
@@ -32,8 +65,14 @@
       "tagLabel": "Clients",
       "tags": ["Mirai Perfumes", "Queen Care"],
       "links": [
-        { "label": "mirai-perfumes.com", "url": "https://mirai-perfumes.com" },
-        { "label": "queencarebeauty.com", "url": "https://queencarebeauty.com" }
+        {
+          "label": "mirai-perfumes.com",
+          "url": "https://mirai-perfumes.com"
+        },
+        {
+          "label": "queencarebeauty.com",
+          "url": "https://queencarebeauty.com"
+        }
       ],
       "stack": [
         "Next.js",

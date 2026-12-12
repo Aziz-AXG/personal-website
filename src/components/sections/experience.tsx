@@ -1,18 +1,30 @@
 import { ArrowDownRight, ArrowUpRight, GraduationCap } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { formatMonth } from "@/lib/time";
+import { toneFor } from "@/lib/career";
 import { ExperienceTimeline } from "./experience-timeline";
+import type { Project } from "./project-database";
 import { Tenure } from "./career-stat";
+
+export type Module = {
+  name: string;
+  venture: string;
+  status: string;
+};
 
 export type Position = {
   id: string;
   code: string;
   company: string;
+  /** One-line description of the company. */
+  about?: string;
   role: string;
   start: string;
   end: string | null;
   summary: string;
   highlights: string[];
+  /** Named pieces of work delivered under the contract. */
+  modules?: Module[];
   tagLabel: string;
   tags: string[];
   links?: { label: string; url: string }[];
@@ -29,12 +41,23 @@ export type Education = {
 export function Experience({
   positions,
   education,
+  projects,
   serverNow,
 }: {
   positions: Position[];
   education: Education[];
+  projects: Project[];
   serverNow: string;
 }) {
+  const builds = projects.map((project) => ({
+    id: project.id,
+    name: project.name,
+    createdAt: project.createdAt,
+    complexity: project.complexity,
+    featured: project.featured,
+    category: project.category,
+  }));
+
   const tracks = [...positions]
     .sort((a, b) => a.start.localeCompare(b.start))
     .map((position) => ({
@@ -44,7 +67,11 @@ export function Experience({
       sub: position.role,
       start: position.start,
       end: position.end,
+      modules: position.modules ?? [],
     }));
+  const tones = new Map(
+    tracks.map((track, index) => [track.id, toneFor(index)]),
+  );
 
   return (
     <section
@@ -59,18 +86,23 @@ export function Experience({
           kicker="career.log --verified"
           title="Work"
           accent="history"
-          lede="Where I've shipped and for how long. Durations update on their own, so the counter keeps running on the current role."
+          lede="Every contract on one continuous line, with each project I logged plotted where it shipped. Select a build on the track to open its log."
         />
 
-        <ExperienceTimeline tracks={tracks} serverNow={serverNow} />
+        <ExperienceTimeline
+          builds={builds}
+          serverNow={serverNow}
+          tracks={tracks}
+        />
 
         <ol className="jobs">
           {positions.map((position, index) => {
             const active = position.end === null;
             return (
               <li
-                className={active ? "job job--active" : "job"}
+                className={`job job--${tones.get(position.id) ?? "cyan"}${active ? " job--active" : ""}`}
                 data-reveal
+                id={`contract-${position.id}`}
                 key={position.id}
                 style={{ "--d": `${index * 90}ms` } as React.CSSProperties}
               >
@@ -114,6 +146,9 @@ export function Experience({
                       {position.company === "Independent"
                         ? "Independent · Freelance"
                         : position.company}
+                      {position.about ? (
+                        <span className="job__about"> · {position.about}</span>
+                      ) : null}
                     </p>
                     <h3 className="job__role" id={`job-${position.id}`}>
                       {position.role}
@@ -123,6 +158,37 @@ export function Experience({
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+
+                    {position.modules?.length ? (
+                      <div className="jmods">
+                        <p className="job__tag-label">
+                          Modules built · {position.modules.length}
+                        </p>
+                        <ul className="jmods__grid">
+                          {position.modules.map((module, moduleIndex) => (
+                            <li
+                              className={
+                                module.status === "Shipped"
+                                  ? "jmod jmod--shipped"
+                                  : "jmod"
+                              }
+                              key={module.name}
+                              style={
+                                { "--m": moduleIndex } as React.CSSProperties
+                              }
+                            >
+                              <span className="jmod__venture">
+                                {module.venture}
+                              </span>
+                              <span className="jmod__name">{module.name}</span>
+                              <span className="jmod__status">
+                                {module.status}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
 
                     <div className="job__meta">
                       <div className="job__tags">

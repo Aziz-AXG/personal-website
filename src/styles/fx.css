@@ -389,3 +389,133 @@ html:not(.js) .boot {
     transform: scale(0, 0);
   }
 }
+
+/* ==========================================================================
+   Targeting reticle (fine pointers only, see Reticle)
+   ========================================================================== */
+
+.reticle {
+  --c: rgba(42, 244, 255, 0.85);
+  --len: 7px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--len) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px var(--len) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--len) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px var(--len) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--len) 1.5px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--len) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--len) 1.5px
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--len)
+      no-repeat;
+  height: 26px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity 200ms ease;
+  width: 26px;
+  will-change: transform;
+  z-index: 95;
+}
+
+.reticle::after {
+  background: var(--c);
+  content: "";
+  height: 3px;
+  left: 50%;
+  margin: -1.5px 0 0 -1.5px;
+  position: absolute;
+  top: 50%;
+  transition: opacity 150ms ease;
+  width: 3px;
+}
+
+.reticle.is-live {
+  opacity: 1;
+}
+
+.reticle.is-locked {
+  --c: var(--yellow);
+  --len: 10px;
+}
+
+.reticle.is-locked::after {
+  opacity: 0;
+}
+
+.reticle__tag {
+  background: var(--yellow);
+  bottom: calc(100% + 3px);
+  color: #000;
+  font-family: var(--f-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  left: 0;
+  letter-spacing: 0.2em;
+  opacity: 0;
+  padding: 0.05rem 0.3rem;
+  position: absolute;
+  text-transform: uppercase;
+  transition: opacity 150ms ease;
+}
+
+.reticle.is-locked .reticle__tag {
+  animation: reticle-lock 420ms steps(1);
+  opacity: 1;
+}
+
+@keyframes reticle-lock {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+}
+
+html:not(.booted) .reticle,
+html:has(dialog[open]) .reticle {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Holographic tilt glare (see TiltField)
+   ========================================================================== */
+
+[data-tilt] {
+  position: relative;
+}
+
+[data-tilt]::after {
+  background:
+    radial-gradient(
+      16rem circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 255, 255, 0.13),
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(42, 244, 255, 0.09) 42%,
+      rgba(255, 42, 74, 0.07) 50%,
+      rgba(252, 238, 10, 0.08) 58%,
+      transparent 75%
+    );
+  background-position:
+    0 0,
+    var(--gx, 50%) 50%;
+  background-size:
+    100% 100%,
+    220% 100%;
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: var(--glare, 0);
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}

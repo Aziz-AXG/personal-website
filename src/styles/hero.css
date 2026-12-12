@@ -541,6 +541,23 @@ html.booted .hero .hero__line[data-enter] {
   line-height: 1.35;
 }
 
+.dossier__grid .dossier__open {
+  align-items: center;
+  color: var(--green);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dossier__open::before {
+  animation: pulse 1.6s ease-in-out infinite;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  content: "";
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
 .dossier__block {
   border-top: 1px dashed var(--line-dim);
   padding: 0.95rem 0;
@@ -614,7 +631,8 @@ html.js:not(.booted) .attrs__bar::after {
   line-height: 1.75;
 }
 
-.dossier__log span {
+/* Only the [01] index; the line text itself stays soft. */
+.dossier__log p > span:first-child {
   color: var(--cyan);
 }
 

@@ -16,6 +16,7 @@ import {
 import { ScrambleText } from "@/components/fx/scramble-text";
 import { GithubIcon } from "@/components/ui/brand-icons";
 import { formatIsoMonth } from "@/lib/time";
+import { OPEN_PROJECT_EVENT, type OpenProjectDetail } from "@/lib/events";
 
 export type Project = {
   id: string;
@@ -116,6 +117,17 @@ export function ProjectDatabase({ projects }: { projects: Project[] }) {
     else if (!selected && dialog.open) dialog.close();
   }, [selected]);
 
+  // The career track plots every project and can open any of their logs.
+  useEffect(() => {
+    const open = (event: Event) => {
+      const { id } = (event as CustomEvent<OpenProjectDetail>).detail;
+      const project = projects.find((item) => item.id === id);
+      if (project) setSelected(project);
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, open);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, open);
+  }, [projects]);
+
   function resetPaging() {
     setVisibleCount(PAGE_SIZE);
   }
@@ -209,6 +221,7 @@ export function ProjectDatabase({ projects }: { projects: Project[] }) {
             return (
               <li
                 className={project.featured ? "shard shard--featured" : "shard"}
+                data-tilt
                 key={project.id}
                 style={
                   {

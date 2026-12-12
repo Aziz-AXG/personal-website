@@ -144,6 +144,7 @@
    ========================================================================== */
 
 .db__grid {
+  perspective: 1400px;
   display: grid;
   gap: 1.1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));

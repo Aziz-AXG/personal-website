@@ -39,7 +39,7 @@ const kufi = Noto_Kufi_Arabic({
 
 const title = "Aziz Falah Hassan · Full-Stack Web Developer";
 const description =
-  "Portfolio of Aziz Falah Hassan, a full-stack web developer from Baghdad leading front-end work at Baly. Node.js, Next.js, Expo, React Native and TypeScript.";
+  "Portfolio of Aziz Falah Hassan, a full-stack web developer from Baghdad building web, mobile and automation products. Node.js, Next.js, Expo, React Native and TypeScript.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.azizfalah.com"),

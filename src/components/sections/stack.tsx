@@ -5,6 +5,7 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import { CountUp } from "@/components/fx/count-up";
 import { SectionHeader } from "@/components/ui/section-header";
 
 export type SkillModule = {
@@ -62,6 +63,7 @@ export function Stack({
               <li
                 className={`module module--${rank.tone}`}
                 data-reveal
+                data-tilt
                 key={module.id}
                 style={{ "--d": `${index * 80}ms` } as React.CSSProperties}
               >
@@ -87,7 +89,14 @@ export function Stack({
 
                   <div className="module__level">
                     <span className="module__lvl">
-                      LVL <strong>{module.level}</strong>
+                      LVL{" "}
+                      <strong>
+                        <CountUp
+                          delay={250 + index * 80}
+                          duration={1000}
+                          value={module.level}
+                        />
+                      </strong>
                     </span>
                     <span className="segbar" aria-hidden="true">
                       {Array.from({ length: SEGMENTS }, (_, segment) => (

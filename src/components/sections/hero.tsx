@@ -1,9 +1,14 @@
 import { ArrowDownRight, RadioTower } from "lucide-react";
 import { Skyline } from "@/components/fx/skyline";
 import { Barcode } from "@/components/fx/barcode";
+import { CountUp } from "@/components/fx/count-up";
+import { ScrambleText } from "@/components/fx/scramble-text";
 import { YearsSince } from "./career-stat";
 
 type Attribute = { label: string; level: number };
+
+/** Hero stats count up as their entrance animation lands. */
+const STAT_DELAY = 750;
 
 export type HeroProps = {
   profile: {
@@ -17,6 +22,7 @@ export type HeroProps = {
     languages: { name: string; level: string }[];
   };
   current: { role: string; company: string; summary: string } | null;
+  availability: string;
   education: { degree: string; school: string } | null;
   careerStart: string;
   serverNow: string;
@@ -27,6 +33,7 @@ export type HeroProps = {
 export function Hero({
   profile,
   current,
+  availability,
   education,
   careerStart,
   serverNow,
@@ -114,20 +121,25 @@ export function Hero({
             {profile.headline}
           </p>
 
-          {current ? (
-            <p
-              className="hero__now"
-              data-enter
-              style={{ "--i": 6 } as React.CSSProperties}
-            >
-              <span className="hero__now-tag">Now</span>
+          <p
+            className="hero__now"
+            data-enter
+            style={{ "--i": 6 } as React.CSSProperties}
+          >
+            <span className="hero__now-tag">Now</span>
+            {current ? (
               <span>
                 <strong>{current.role}</strong> at{" "}
                 <strong>{current.company}</strong>
                 <span className="hero__now-sub"> · {current.summary}</span>
               </span>
-            </p>
-          ) : null}
+            ) : (
+              <span>
+                <strong>Open channel</strong>
+                <span className="hero__now-sub"> · {availability}</span>
+              </span>
+            )}
+          </p>
 
           <div
             className="hero__ctas"
@@ -151,20 +163,30 @@ export function Hero({
             <div className="stat">
               <dt>Years in the field</dt>
               <dd>
-                <YearsSince start={careerStart} serverNow={serverNow} />
+                <YearsSince
+                  delay={STAT_DELAY}
+                  serverNow={serverNow}
+                  start={careerStart}
+                />
               </dd>
             </div>
             <div className="stat">
               <dt>Projects logged</dt>
-              <dd>{stats.projects}</dd>
+              <dd>
+                <CountUp delay={STAT_DELAY} value={stats.projects} />
+              </dd>
             </div>
             <div className="stat">
               <dt>Open-source repos</dt>
-              <dd>{stats.openSource}</dd>
+              <dd>
+                <CountUp delay={STAT_DELAY} value={stats.openSource} />
+              </dd>
             </div>
             <div className="stat">
               <dt>Ventures led</dt>
-              <dd>{String(stats.ventures).padStart(2, "0")}</dd>
+              <dd>
+                <CountUp delay={STAT_DELAY} pad={2} value={stats.ventures} />
+              </dd>
             </div>
           </dl>
         </div>
@@ -218,19 +240,24 @@ export function Hero({
                         }
                         aria-hidden="true"
                       />
-                      <span className="attrs__value">{attribute.level}</span>
+                      <CountUp
+                        className="attrs__value"
+                        delay={600}
+                        duration={1200}
+                        value={attribute.level}
+                      />
                     </li>
                   ))}
                 </ul>
               </div>
 
               <dl className="dossier__block dossier__grid">
-                {current ? (
-                  <div>
-                    <dt>Affiliation</dt>
-                    <dd>{current.company}</dd>
-                  </div>
-                ) : null}
+                <div>
+                  <dt>Status</dt>
+                  <dd className={current ? undefined : "dossier__open"}>
+                    {current ? current.company : "Open to projects"}
+                  </dd>
+                </div>
                 <div>
                   <dt>Origin</dt>
                   <dd>{profile.location}</dd>
@@ -258,7 +285,12 @@ export function Hero({
               <div className="dossier__block dossier__log">
                 {profile.statusLines.map((line, index) => (
                   <p key={line}>
-                    <span>[{String(index + 1).padStart(2, "0")}]</span> {line}
+                    <span>[{String(index + 1).padStart(2, "0")}]</span>{" "}
+                    <ScrambleText
+                      delay={900 + index * 260}
+                      duration={900}
+                      text={line}
+                    />
                   </p>
                 ))}
                 <p className="dossier__cursor" aria-hidden="true">

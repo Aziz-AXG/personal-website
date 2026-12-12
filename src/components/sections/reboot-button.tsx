@@ -1,24 +1,12 @@
 "use client";
 
 import { Power } from "lucide-react";
-import { BOOT_STORAGE_KEY } from "@/lib/boot";
+import { requestReboot } from "@/lib/boot";
 
-/** Easter egg: replay the boot sequence. */
+/** Easter egg: replay the boot sequence from the top of the page. */
 export function RebootButton() {
   return (
-    <button
-      className="foot__reboot"
-      onClick={() => {
-        try {
-          sessionStorage.removeItem(BOOT_STORAGE_KEY);
-        } catch {
-          /* ignore */
-        }
-        window.scrollTo({ top: 0 });
-        window.location.reload();
-      }}
-      type="button"
-    >
+    <button className="foot__reboot" onClick={requestReboot} type="button">
       <Power size={14} aria-hidden="true" />
       Reboot system
     </button>

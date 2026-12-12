@@ -26,17 +26,79 @@
   position: relative;
 }
 
+@keyframes hazard-march {
+  to {
+    background-position: 33.94px 0;
+  }
+}
+
+/* Power-on flicker as the slab arrives, then a light sweep every so often. */
+.slab.is-in {
+  animation: slab-power 900ms linear 250ms both;
+}
+
+@keyframes slab-power {
+  0% {
+    filter: brightness(0.25) saturate(0.4);
+  }
+  8% {
+    filter: brightness(1.25);
+  }
+  14% {
+    filter: brightness(0.45);
+  }
+  22% {
+    filter: brightness(1.1);
+  }
+  28% {
+    filter: brightness(0.7);
+  }
+  40%,
+  100% {
+    filter: none;
+  }
+}
+
+.slab::after {
+  animation: slab-sweep 7s var(--ease-snap) 2s infinite;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 60%
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+@keyframes slab-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  18%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 .slab ::selection {
   background: #000;
   color: var(--yellow);
 }
 
 .slab__hazard {
+  animation: hazard-march 1.4s linear infinite;
   background: repeating-linear-gradient(
     -45deg,
     #050505 0 12px,
     transparent 12px 24px
   );
+  /* One stripe period along x, so the loop is seamless. */
+  background-size: 33.94px 100%;
   height: 14px;
   position: absolute;
   right: calc(var(--cut) + 24px);
@@ -311,13 +373,6 @@
   display: flex;
   gap: 1rem;
   font-size: 0.95rem;
-}
-
-.foot__dim {
-  color: var(--ink-dim);
-  font-family: var(--f-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
 }
 
 .foot__code {
