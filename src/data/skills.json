@@ -1,0 +1,62 @@
+{
+  "modules": [
+    {
+      "id": "backend",
+      "title": "Backend Systems",
+      "detail": "High-performance services, CLI utilities, and API architectures.",
+      "level": 92,
+      "status": "SYS_OPTIMIZED",
+      "icon": "server",
+      "techs": ["Node.js", "Bun", "Express", "Hono", "REST/GraphQL", "Stress Tests"]
+    },
+    {
+      "id": "web",
+      "title": "Web Interfaces",
+      "detail": "Modern, responsive frontend dashboards and commerce workflows.",
+      "level": 88,
+      "status": "SYS_STABLE",
+      "icon": "layout",
+      "techs": ["Next.js", "React", "TypeScript", "Tailwind CSS", "State Mgmt"]
+    },
+    {
+      "id": "automation",
+      "title": "Automation",
+      "detail": "Custom web scrapers, automated workflows, and browser engines.",
+      "level": 85,
+      "status": "SYS_STANDBY",
+      "icon": "bot",
+      "techs": ["Puppeteer", "GitHub Actions", "Shell Scripting", "Data Parsers"]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Builds",
+      "detail": "Cross-platform mobile apps with seamless localizations and routing.",
+      "level": 81,
+      "status": "SYS_ACTIVE",
+      "icon": "smartphone",
+      "techs": ["Expo", "React Native", "Expo Router", "React Query", "i18n"]
+    }
+  ],
+  "loadout": [
+    {
+      "label": "Languages",
+      "items": ["TypeScript", "JavaScript", "HTML", "CSS", "SQL"]
+    },
+    {
+      "label": "Front end",
+      "items": ["React.js", "Next.js", "Tailwind CSS", "Zustand", "TanStack Query"]
+    },
+    {
+      "label": "Back end",
+      "items": ["Node.js", "Bun", "Express.js", "Hono", "tRPC", "REST APIs", "Drizzle ORM", "Prisma"]
+    },
+    {
+      "label": "Mobile",
+      "items": ["React Native", "Expo"]
+    },
+    {
+      "label": "Tools & delivery",
+      "items": ["Git", "pnpm", "Docker", "GitHub Actions", "Vercel", "Jest", "Vitest"]
+    }
+  ]
+}

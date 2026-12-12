@@ -1,12 +1,14 @@
 {
   "name": "Aziz Falah Hassan",
   "handle": "Aziz-AXG",
-  "title": "Web Developer",
+  "title": "Full-Stack Web Developer",
   "headline": "Node.js, Next.js, and Expo specialist building sharp web, mobile, automation, and utility systems from Baghdad.",
   "location": "Baghdad, Iraq",
   "timezone": "UTC +03:00",
+  "coordinates": "33.3152°N 44.3661°E",
   "email": "azeezfalah200@gmail.com",
   "github": "https://github.com/Aziz-AXG",
+  "website": "https://azizfalah.com",
   "phone": "+964 7727577674",
   "whatsapp": "+964 7727577674",
   "whatsappLink": "https://wa.me/9647727577674",
@@ -36,5 +38,15 @@
     "ask me about React and Node",
     "love learning programming technology"
   ],
-  "availability": "Open to web, mobile, automation, and full-stack projects."
+  "availability": "Open to web, mobile, automation, and full-stack projects.",
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional working proficiency"
+    }
+  ]
 }

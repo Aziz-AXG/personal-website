@@ -1,30 +1,67 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { PageLoader } from "@/components/page-loader";
+import type { Metadata, Viewport } from "next";
+import {
+  Chakra_Petch,
+  JetBrains_Mono,
+  Noto_Kufi_Arabic,
+  Rajdhani,
+} from "next/font/google";
+import { bootHeadScript } from "@/lib/boot";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Chakra_Petch({
+  variable: "--ff-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Rajdhani({
+  variable: "--ff-body",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
+
+const mono = JetBrains_Mono({
+  variable: "--ff-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Decorative Arabic glyphs only, so it is not worth preloading.
+const kufi = Noto_Kufi_Arabic({
+  variable: "--ff-kufi",
+  subsets: ["arabic"],
+  weight: ["800", "900"],
+  display: "swap",
+  preload: false,
+});
+
+const title = "Aziz Falah Hassan · Full-Stack Web Developer";
+const description =
+  "Portfolio of Aziz Falah Hassan, a full-stack web developer from Baghdad leading front-end work at Baly. Node.js, Next.js, Expo, React Native and TypeScript.";
 
 export const metadata: Metadata = {
-  title: "Aziz Falah Hassan | Cyber Terminal Portfolio",
-  description:
-    "Terminal-styled portfolio for Aziz Falah Hassan, a Node.js, Next.js, and Expo developer from Baghdad.",
+  metadataBase: new URL("https://www.azizfalah.com"),
+  title,
+  description,
   openGraph: {
-    title: "Aziz Falah Hassan | Cyber Terminal Portfolio",
-    description:
-      "Node.js, Next.js, Expo, React Native, TypeScript, and automation worklog.",
+    title,
+    description,
     url: "https://www.azizfalah.com",
-    siteName: "Aziz Falah Portfolio",
+    siteName: "Aziz Falah · AXG",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -35,13 +72,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${kufi.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <PageLoader />
-        {children}
-      </body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootHeadScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

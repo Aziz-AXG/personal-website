@@ -1,0 +1,364 @@
+/* ==========================================================================
+   Tokens
+   Yellow = brand moments. Salmon/red = HUD chrome. Cyan = interactive/data.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #05060a;
+  --bg-2: #090b12;
+  --panel: #0b0d15;
+  --panel-2: #10131d;
+
+  --ink: #eef2ef;
+  --ink-soft: #b3bdc2;
+  --ink-dim: #808c94;
+
+  --yellow: #fcee0a;
+  --cyan: #2af4ff;
+  --red: #ff2a4a;
+  --salmon: #ff6b5e;
+  --green: #2bff88;
+  --orange: #ffae1f;
+  --violet: #b97bff;
+  --blue: #3aa7ff;
+
+  --line: rgba(255, 107, 94, 0.28);
+  --line-strong: rgba(255, 107, 94, 0.62);
+  --line-cyan: rgba(42, 244, 255, 0.32);
+  --line-dim: rgba(255, 255, 255, 0.08);
+
+  --nav-h: 64px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --maxw: 1320px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --f-display: var(--ff-display), "Arial Narrow", system-ui, sans-serif;
+  --f-body: var(--ff-body), system-ui, sans-serif;
+  --f-mono: var(--ff-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --f-kufi: var(--ff-kufi), "Noto Kufi Arabic", "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  scrollbar-color: var(--yellow) #0b0c12;
+  scrollbar-width: thin;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.js:not(.booted),
+html.menu-open,
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  background:
+    radial-gradient(
+      90rem 50rem at 110% -10%,
+      rgba(255, 42, 74, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      70rem 40rem at -10% 40%,
+      rgba(42, 244, 255, 0.05),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  margin-inline: auto;
+  max-width: var(--maxw);
+  padding-inline: var(--gutter);
+  width: 100%;
+}
+
+.mono {
+  font-family: var(--f-mono);
+}
+
+.skip-link {
+  background: var(--yellow);
+  color: #000;
+  font-family: var(--f-display);
+  font-weight: 700;
+  left: 12px;
+  letter-spacing: 0.1em;
+  padding: 10px 16px;
+  position: fixed;
+  text-transform: uppercase;
+  top: -80px;
+  transition: top 160ms ease;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   Primitives
+   ========================================================================== */
+
+/* Angular button: cut top-right and bottom-left corners. */
+.btn {
+  --cut: 12px;
+  align-items: center;
+  border: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+  display: inline-flex;
+  font-family: var(--f-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  justify-content: center;
+  letter-spacing: 0.14em;
+  min-height: 50px;
+  padding: 0 1.5rem;
+  position: relative;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--yellow);
+  color: #000;
+}
+
+.btn--primary::after {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 70%
+  );
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translateX(-120%);
+}
+
+.btn--primary:hover {
+  background: var(--cyan);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(120%);
+  transition: transform 600ms var(--ease-out);
+}
+
+.btn--ghost {
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) top / 100% 1px
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom / 100% 1px
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left / 1px 100%
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right / 1px 100%
+      no-repeat,
+    linear-gradient(
+        45deg,
+        transparent calc(50% - 0.75px),
+        var(--line-strong) calc(50% - 0.75px),
+        var(--line-strong) calc(50% + 0.75px),
+        transparent calc(50% + 0.75px)
+      )
+      bottom left / var(--cut) var(--cut) no-repeat,
+    linear-gradient(
+        45deg,
+        transparent calc(50% - 0.75px),
+        var(--line-strong) calc(50% - 0.75px),
+        var(--line-strong) calc(50% + 0.75px),
+        transparent calc(50% + 0.75px)
+      )
+      top right / var(--cut) var(--cut) no-repeat,
+    rgba(255, 107, 94, 0.04);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background-color: rgba(42, 244, 255, 0.1);
+  color: var(--cyan);
+}
+
+.btn--sm {
+  --cut: 9px;
+  font-size: 0.8rem;
+  min-height: 40px;
+  padding: 0 1.1rem;
+}
+
+.chip {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-dim);
+  color: var(--ink-soft);
+  display: inline-flex;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  min-height: 28px;
+  padding: 0.25rem 0.6rem;
+}
+
+.chip--hot {
+  background: rgba(252, 238, 10, 0.08);
+  border-color: rgba(252, 238, 10, 0.45);
+  color: var(--yellow);
+}
+
+.pill {
+  align-items: center;
+  display: inline-flex;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  gap: 0.5rem;
+  letter-spacing: 0.16em;
+  min-height: 30px;
+  padding: 0 0.75rem;
+  text-transform: uppercase;
+}
+
+.pill--online {
+  background: rgba(43, 255, 136, 0.08);
+  border: 1px solid rgba(43, 255, 136, 0.4);
+  color: var(--green);
+}
+
+.status {
+  align-items: center;
+  color: var(--ink-dim);
+  display: inline-flex;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  gap: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.status i {
+  background: currentColor;
+  display: block;
+  height: 8px;
+  width: 8px;
+}
+
+.status--live {
+  color: var(--green);
+}
+
+.status--live i {
+  animation: pulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--green);
+}
+
+.link-arrow {
+  align-items: center;
+  border-bottom: 1px solid var(--line-cyan);
+  color: var(--cyan);
+  display: inline-flex;
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  gap: 0.35rem;
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.link-arrow:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+/* Reveal on scroll: only hide when JS is running, so no-JS stays readable. */
+html.js [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.js [data-reveal] {
+  transition:
+    opacity 800ms var(--ease-out) var(--d, 0ms),
+    transform 800ms var(--ease-out) var(--d, 0ms);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  html.js [data-reveal]:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
