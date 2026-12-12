@@ -3,6 +3,13 @@
    ========================================================================== */
 
 .hero {
+  /* Hero grid geometry, shared with the skyline landmarks so they can sit in
+     the gaps beside the content instead of behind it. */
+  --hero-gap: clamp(36px, 5vw, 72px);
+  --hero-main: calc(1.4 / 2.25);
+  --hero-w: calc(min(100%, var(--maxw)) - 2 * var(--gutter));
+  --hero-left: calc((100% - min(100%, var(--maxw))) / 2 + var(--gutter));
+  --sky-h: min(56vh, 520px);
   align-items: center;
   display: flex;
   isolation: isolate;
@@ -68,16 +75,47 @@
 
 .hero__sky {
   bottom: 0;
-  height: min(56vh, 520px);
+  height: var(--sky-h);
   left: 0;
   position: absolute;
   right: 0;
 }
 
-.hero__skyline {
+.sky {
   display: block;
   height: 100%;
+  inset: 0;
+  position: absolute;
   width: 100%;
+}
+
+/* Landmarks: own SVGs, scaled by the sky's height and placed by layout. */
+.sky-tower,
+.sky-signs {
+  bottom: 0;
+  height: 100%;
+  position: absolute;
+  translate: -50% 0;
+}
+
+.sky-tower {
+  aspect-ratio: 80 / 440;
+  /* Centre of the gap between the text column and the dossier. */
+  left: calc(
+    var(--hero-left) + (var(--hero-w) - var(--hero-gap)) * var(--hero-main) +
+      var(--hero-gap) / 2
+  );
+}
+
+.sky-signs {
+  aspect-ratio: 246 / 440;
+  /* Centred in the margin right of the content, but never further left than
+     the content's edge: when the margin is narrow the block runs off the
+     screen edge instead of hiding half a sign behind the dossier. */
+  left: max(
+    (var(--hero-left) + var(--hero-w) + 100%) / 2,
+    var(--hero-left) + var(--hero-w) + var(--sky-h) * 246 / 440 / 2
+  );
 }
 
 @supports (animation-timeline: scroll()) {
@@ -168,7 +206,8 @@
 .hero__inner {
   align-items: center;
   display: grid;
-  gap: clamp(36px, 5vw, 72px);
+  gap: var(--hero-gap);
+  /* 1.4 : 0.85 must match --hero-main above. */
   grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.85fr);
 }
 
@@ -834,6 +873,14 @@ html.js:not(.booted) .attrs__bar::after {
    Hero responsive
    ========================================================================== */
 
+/* Below this the right margin can't hold even the first sign, and a sliver of
+   one at the screen edge reads as a glitch. */
+@media (max-width: 1399px) {
+  .sky-signs {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .hero__inner {
     grid-template-columns: 1fr;
@@ -841,6 +888,22 @@ html.js:not(.booted) .attrs__bar::after {
 
   .dossier {
     max-width: 560px;
+  }
+
+  /* One column: the tower moves into the free space right of the dossier;
+     the sign block has nowhere clear to go. */
+  .sky-tower {
+    left: calc((var(--hero-left) + 560px + 100%) / 2);
+  }
+
+  .sky-signs {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sky-tower {
+    display: none;
   }
 }
 

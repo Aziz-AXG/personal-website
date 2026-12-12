@@ -195,45 +195,38 @@ function Layer({
   );
 }
 
-function NeedleTower({ x }: { x: number }) {
+/** Needle tower centred on x = 0, with a vertical AXG holo banner. */
+function NeedleTower() {
   return (
     <g className="sky-landmark">
-      <path
-        className="sky-body"
-        d={`M${x - 13} ${H}L${x - 5} ${H - 290}H${x + 5}L${x + 13} ${H}Z`}
-      />
-      <ellipse className="sky-body" cx={x} cy={H - 296} rx={30} ry={9} />
-      <rect
-        className="sky-body"
-        x={x - 20}
-        y={H - 322}
-        width={40}
-        height={24}
-      />
-      <ellipse className="sky-body" cx={x} cy={H - 324} rx={24} ry={7} />
-      <rect className="sky-ring" x={x - 19} y={H - 314} width={38} height={3} />
+      <path className="sky-body" d={`M-13 ${H}L-5 ${H - 290}H5L13 ${H}Z`} />
+      <ellipse className="sky-body" cx={0} cy={H - 296} rx={30} ry={9} />
+      <rect className="sky-body" x={-20} y={H - 322} width={40} height={24} />
+      <ellipse className="sky-body" cx={0} cy={H - 324} rx={24} ry={7} />
+      <rect className="sky-ring" x={-19} y={H - 314} width={38} height={3} />
       <rect
         className="sky-ring sky-ring--dim"
-        x={x - 19}
+        x={-19}
         y={H - 306}
         width={38}
         height={2}
       />
-      <line className="sky-mast" x1={x} x2={x} y1={H - 330} y2={H - 410} />
+      <line className="sky-mast" x1={0} x2={0} y1={H - 330} y2={H - 410} />
       <circle
         className="sky-blink"
-        cx={x}
+        cx={0}
         cy={H - 410}
         r={2.4}
         style={{ animationDelay: "300ms" }}
       />
       <circle
         className="sky-blink"
-        cx={x}
+        cx={0}
         cy={H - 372}
         r={1.6}
         style={{ animationDelay: "1500ms" }}
       />
+      <HoloSign x={-12} y={H - 262} w={24} h={66} label="AXG" tone="yellow" />
     </g>
   );
 }
@@ -272,67 +265,139 @@ function HoloSign({
   );
 }
 
-export function Skyline({ className }: { className?: string }) {
+/** Two sign-carrying towers, drawn on their own so the signs always have a building under them. */
+const SIGN_TOWERS = [
+  { x: 14, w: 74, h: 214, pattern: "sky-w-cyan" },
+  { x: 104, w: 62, h: 288, pattern: "sky-w-warm" },
+  { x: 176, w: 56, h: 172, pattern: "sky-w-warm" },
+];
+
+function SignBlock() {
   return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${W} ${H}`}
-      preserveAspectRatio="xMidYMax slice"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        {PATTERNS.map((pattern) => (
-          <pattern
-            key={pattern.id}
-            id={pattern.id}
-            width={40}
-            height={54}
-            patternUnits="userSpaceOnUse"
-          >
-            {pattern.cells.map((cell) => (
-              <rect
-                key={`${cell.x}-${cell.y}`}
-                x={cell.x}
-                y={cell.y}
-                width={3}
-                height={4}
-                fill={pattern.color}
-                opacity={cell.o}
-              />
-            ))}
-          </pattern>
-        ))}
-        <radialGradient id="sky-glow" cx="50%" cy="100%" r="70%">
-          <stop offset="0%" stopColor="#ff2a4a" stopOpacity="0.32" />
-          <stop offset="45%" stopColor="#ff6b5e" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#ff6b5e" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="sky-haze" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#05060a" stopOpacity="0" />
-          <stop offset="100%" stopColor="#05060a" stopOpacity="0.85" />
-        </linearGradient>
-        <linearGradient id="sky-fog" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#05060a" stopOpacity="0" />
-          <stop offset="70%" stopColor="#05060a" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#05060a" stopOpacity="1" />
-        </linearGradient>
-      </defs>
+    <g className="sky-landmark">
+      {SIGN_TOWERS.map((tower) => (
+        <g key={tower.x}>
+          <path
+            className="sky-body"
+            d={`M${tower.x} ${H}V${H - tower.h}H${tower.x + tower.w}V${H}Z`}
+          />
+          <rect
+            x={tower.x + 4}
+            y={H - tower.h + 10}
+            width={tower.w - 8}
+            height={tower.h - 10}
+            fill={`url(#${tower.pattern})`}
+          />
+        </g>
+      ))}
+      <line className="sky-mast" x1={135} x2={135} y1={H - 288} y2={H - 318} />
+      <circle
+        className="sky-blink"
+        cx={135}
+        cy={H - 318}
+        r={1.8}
+        style={{ animationDelay: "900ms" }}
+      />
+      <HoloSign x={22} y={H - 196} w={58} h={22} label="BGD-07" tone="red" />
+      <HoloSign x={122} y={H - 262} w={26} h={74} label="NODE" tone="cyan" />
+    </g>
+  );
+}
 
-      <rect x={0} y={0} width={W} height={H} fill="url(#sky-glow)" />
+/**
+ * The skyline is split into layers. The city (back and front) fills the
+ * width with `slice`, so where any one spot lands depends on the screen's
+ * aspect ratio; that is fine for anonymous buildings but not for landmarks.
+ * The needle tower and the sign block are separate SVGs that CSS anchors to
+ * the hero's layout (see .sky-tower / .sky-signs in hero.css), so they stay
+ * in the gaps beside the content on every screen. They sit between the back
+ * and front city layers to keep the depth.
+ */
+export function Skyline() {
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        className="sky sky--back"
+        focusable="false"
+        preserveAspectRatio="xMidYMax slice"
+        viewBox={`0 0 ${W} ${H}`}
+      >
+        <defs>
+          {PATTERNS.map((pattern) => (
+            <pattern
+              key={pattern.id}
+              id={pattern.id}
+              width={40}
+              height={54}
+              patternUnits="userSpaceOnUse"
+            >
+              {pattern.cells.map((cell) => (
+                <rect
+                  key={`${cell.x}-${cell.y}`}
+                  x={cell.x}
+                  y={cell.y}
+                  width={3}
+                  height={4}
+                  fill={pattern.color}
+                  opacity={cell.o}
+                />
+              ))}
+            </pattern>
+          ))}
+          <radialGradient id="sky-glow" cx="50%" cy="100%" r="70%">
+            <stop offset="0%" stopColor="#ff2a4a" stopOpacity="0.32" />
+            <stop offset="45%" stopColor="#ff6b5e" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#ff6b5e" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="sky-haze" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#05060a" stopOpacity="0" />
+            <stop offset="100%" stopColor="#05060a" stopOpacity="0.85" />
+          </linearGradient>
+          <linearGradient id="sky-fog" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#05060a" stopOpacity="0" />
+            <stop offset="70%" stopColor="#05060a" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#05060a" stopOpacity="1" />
+          </linearGradient>
+        </defs>
 
-      <Layer buildings={LAYERS.far} className="sky-layer sky-layer--far" />
-      <rect x={0} y={H - 240} width={W} height={240} fill="url(#sky-haze)" />
+        <rect x={0} y={0} width={W} height={H} fill="url(#sky-glow)" />
+        <Layer buildings={LAYERS.far} className="sky-layer sky-layer--far" />
+        <rect x={0} y={H - 240} width={W} height={240} fill="url(#sky-haze)" />
+        <Layer buildings={LAYERS.mid} className="sky-layer sky-layer--mid" />
+      </svg>
 
-      <NeedleTower x={905} />
-      <Layer buildings={LAYERS.mid} className="sky-layer sky-layer--mid" />
-      <HoloSign x={690} y={H - 262} w={64} h={26} label="AXG" tone="yellow" />
-      <HoloSign x={1318} y={H - 250} w={26} h={74} label="NODE" tone="cyan" />
-      <HoloSign x={1180} y={H - 196} w={58} h={22} label="BGD-07" tone="red" />
+      <svg
+        aria-hidden="true"
+        className="sky-tower"
+        focusable="false"
+        preserveAspectRatio="xMidYMax meet"
+        viewBox={`-40 0 80 ${H}`}
+      >
+        <NeedleTower />
+      </svg>
 
-      <rect x={0} y={H - 170} width={W} height={170} fill="url(#sky-haze)" />
-      <Layer buildings={LAYERS.near} className="sky-layer sky-layer--near" />
-      <rect x={0} y={H - 120} width={W} height={120} fill="url(#sky-fog)" />
-    </svg>
+      <svg
+        aria-hidden="true"
+        className="sky-signs"
+        focusable="false"
+        preserveAspectRatio="xMidYMax meet"
+        viewBox={`0 0 246 ${H}`}
+      >
+        <SignBlock />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        className="sky sky--front"
+        focusable="false"
+        preserveAspectRatio="xMidYMax slice"
+        viewBox={`0 0 ${W} ${H}`}
+      >
+        <rect x={0} y={H - 170} width={W} height={170} fill="url(#sky-haze)" />
+        <Layer buildings={LAYERS.near} className="sky-layer sky-layer--near" />
+        <rect x={0} y={H - 120} width={W} height={120} fill="url(#sky-fog)" />
+      </svg>
+    </>
   );
 }

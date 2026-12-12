@@ -52,7 +52,7 @@ export function Hero({
           عزيز
         </div>
         <div className="hero__sky">
-          <Skyline className="hero__skyline" />
+          <Skyline />
         </div>
         <div className="hero__rain" />
         <div className="hero__fade" />
