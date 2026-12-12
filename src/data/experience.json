@@ -1,0 +1,98 @@
+{
+  "positions": [
+    {
+      "id": "baly",
+      "code": "C-02",
+      "company": "Baly",
+      "about": "Iraq's ride-hailing and delivery super-app",
+      "role": "Front-End Developer",
+      "start": "2026-08",
+      "end": "2026-11",
+      "summary": "Owned front-end for the Taxi Ops and Promoter ventures.",
+      "highlights": [
+        "Owned front-end development in React for two Baly ventures, Taxi Ops and Promoter.",
+        "Built and shipped the Taxi Ops driver quality ticket system, used to raise and track quality issues with drivers."
+      ],
+      "modules": [
+        {
+          "name": "Driver quality ticket system",
+          "venture": "Taxi Ops",
+          "status": "Shipped"
+        },
+        {
+          "name": "Promoter setup panel",
+          "venture": "Promoter",
+          "status": "Shipped"
+        },
+        {
+          "name": "Promoter dashboards",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Sign-up and login flows",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Promoter panel",
+          "venture": "Promoter",
+          "status": "Developed"
+        },
+        {
+          "name": "Driver registration panel",
+          "venture": "Promoter",
+          "status": "Developed"
+        }
+      ],
+      "tagLabel": "Ventures",
+      "tags": ["Taxi Ops", "Promoter"],
+      "stack": ["React.js"]
+    },
+    {
+      "id": "freelance",
+      "code": "C-01",
+      "company": "Independent",
+      "role": "Freelance Full-Stack Developer",
+      "start": "2022-01",
+      "end": "2026-08",
+      "summary": "Built e-commerce platforms, administration dashboards, and mobile applications for clients.",
+      "highlights": [
+        "Built e-commerce platforms, administration dashboards, and mobile applications for clients, including Mirai Perfumes and Queen Care.",
+        "Mirai Perfumes: separate Next.js storefront and admin apps in a pnpm monorepo with shared Drizzle ORM schemas and Zod validation, covering product, order, discount, employee, and point-of-sale workflows.",
+        "Queen Care: Next.js web apps and an Expo mobile app in a shared TypeScript monorepo, reusing tRPC APIs and Drizzle ORM data models across a multilingual store, dashboard, and app."
+      ],
+      "tagLabel": "Clients",
+      "tags": ["Mirai Perfumes", "Queen Care"],
+      "links": [
+        {
+          "label": "mirai-perfumes.com",
+          "url": "https://mirai-perfumes.com"
+        },
+        {
+          "label": "queencarebeauty.com",
+          "url": "https://queencarebeauty.com"
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "tRPC",
+        "Drizzle ORM",
+        "Expo",
+        "React Native",
+        "Tailwind CSS"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "uob",
+      "school": "University of Baghdad",
+      "degree": "B.Sc. in Computer Science",
+      "years": "2022 — 2026"
+    }
+  ]
+}
