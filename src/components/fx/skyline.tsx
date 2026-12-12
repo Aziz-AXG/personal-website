@@ -1,8 +1,8 @@
 /**
  * "Neo-Baghdad" skyline: a procedurally generated SVG city with a needle
- * telecom tower, a domed mosque with minarets, holo signs and blinking
- * aviation lights. Generated once at module load from a fixed seed, so the
- * server and client markup are identical and nothing runs in the browser.
+ * telecom tower, holo signs and blinking aviation lights. Generated once at
+ * module load from a fixed seed, so the server and client markup are
+ * identical and nothing runs in the browser.
  */
 
 const W = 1600;
@@ -238,68 +238,6 @@ function NeedleTower({ x }: { x: number }) {
   );
 }
 
-function Minaret({ x, h }: { x: number; h: number }) {
-  return (
-    <g>
-      <rect className="sky-body" x={x - 5} y={H - h} width={10} height={h} />
-      <rect
-        className="sky-body"
-        x={x - 9}
-        y={H - h + 34}
-        width={18}
-        height={5}
-      />
-      <path
-        className="sky-body"
-        d={`M${x - 5} ${H - h}L${x} ${H - h - 20}L${x + 5} ${H - h}Z`}
-      />
-      <rect
-        className="sky-ring"
-        x={x - 8}
-        y={H - h + 39}
-        width={16}
-        height={1.5}
-      />
-    </g>
-  );
-}
-
-function Mosque({ x }: { x: number }) {
-  const drumTop = H - 128;
-  return (
-    <g className="sky-landmark">
-      <rect
-        className="sky-body"
-        x={x - 62}
-        y={H - 96}
-        width={124}
-        height={96}
-      />
-      <rect
-        className="sky-body"
-        x={x - 38}
-        y={drumTop}
-        width={76}
-        height={40}
-      />
-      <path
-        className="sky-body sky-dome"
-        d={`M${x - 38} ${drumTop}C${x - 38} ${drumTop - 40} ${x - 14} ${drumTop - 58} ${x} ${drumTop - 66}C${x + 14} ${drumTop - 58} ${x + 38} ${drumTop - 40} ${x + 38} ${drumTop}Z`}
-      />
-      <line
-        className="sky-mast"
-        x1={x}
-        x2={x}
-        y1={drumTop - 66}
-        y2={drumTop - 84}
-      />
-      <circle className="sky-finial" cx={x} cy={drumTop - 86} r={2.5} />
-      <Minaret x={x - 82} h={232} />
-      <Minaret x={x + 82} h={232} />
-    </g>
-  );
-}
-
 function HoloSign({
   x,
   y,
@@ -387,7 +325,6 @@ export function Skyline({ className }: { className?: string }) {
       <rect x={0} y={H - 240} width={W} height={240} fill="url(#sky-haze)" />
 
       <NeedleTower x={905} />
-      <Mosque x={330} />
       <Layer buildings={LAYERS.mid} className="sky-layer sky-layer--mid" />
       <HoloSign x={690} y={H - 262} w={64} h={26} label="AXG" tone="yellow" />
       <HoloSign x={1318} y={H - 250} w={26} h={74} label="NODE" tone="cyan" />

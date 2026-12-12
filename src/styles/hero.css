@@ -708,17 +708,9 @@ html.js:not(.booted) .attrs__bar::after {
   stroke-width: 1;
 }
 
-.sky-dome {
-  filter: drop-shadow(0 0 6px rgba(42, 244, 255, 0.45));
-}
-
 .sky-mast {
   stroke: #2a2f48;
   stroke-width: 1.5;
-}
-
-.sky-finial {
-  fill: var(--yellow);
 }
 
 .sky-ring {
