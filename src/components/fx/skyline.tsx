@@ -7,6 +7,16 @@
 
 const W = 1600;
 const H = 440;
+/**
+ * How far the city runs past each side of the 1600-unit core. The city SVGs
+ * use `slice`, which scales by height as long as the viewBox is wider than
+ * the screen strip; a 4400 x 440 box keeps that true up to a 10:1 strip
+ * (beyond any 32:9 monitor), so tall buildings are never cropped at the top
+ * and wide screens see more city instead of a zoomed-in one.
+ */
+const EXT = 1400;
+const CITY_X = -EXT;
+const CITY_W = W + 2 * EXT;
 
 type Top = "flat" | "step" | "slant" | "spire";
 
@@ -46,16 +56,26 @@ function lerp(min: number, max: number, t: number) {
 
 const TOPS: Top[] = ["flat", "flat", "step", "slant", "spire", "step"];
 
-function buildLayer(spec: LayerSpec): Building[] {
-  const random = rng(spec.seed);
+/**
+ * Lays buildings edge to edge from `start` towards `end` (leftwards when
+ * `end` < `start`). Returns where the next building would start.
+ */
+function buildRun(
+  spec: LayerSpec,
+  seed: number,
+  start: number,
+  end: number,
+): { buildings: Building[]; next: number } {
+  const random = rng(seed);
+  const dir = end >= start ? 1 : -1;
   const buildings: Building[] = [];
-  let x = -30;
-  while (x < W + 30) {
+  let x = start;
+  while (dir > 0 ? x < end : x > end) {
     const w = lerp(spec.minW, spec.maxW, random());
     const h = lerp(spec.minH, spec.maxH, random() ** 1.4);
     const hasAntenna = random() < spec.antennaChance;
     buildings.push({
-      x,
+      x: dir > 0 ? x : x - w,
       w,
       h,
       top: TOPS[Math.floor(random() * TOPS.length)],
@@ -64,9 +84,21 @@ function buildLayer(spec: LayerSpec): Building[] {
       pattern: spec.patterns[Math.floor(random() * spec.patterns.length)],
       delay: Math.round(random() * 2400),
     });
-    x += w + (random() < 0.22 ? lerp(4, spec.gap, random()) : 0);
+    x += dir * (w + (random() < 0.22 ? lerp(4, spec.gap, random()) : 0));
   }
-  return buildings;
+  return { buildings, next: x };
+}
+
+/**
+ * The 1600-unit core is generated exactly as before (same seed, same start),
+ * so the familiar view on a 16:9 screen is unchanged; the extensions on each
+ * side use their own seeds.
+ */
+function buildLayer(spec: LayerSpec): Building[] {
+  const core = buildRun(spec, spec.seed, -30, W + 30);
+  const right = buildRun(spec, spec.seed + 1000, core.next, W + EXT + 30);
+  const left = buildRun(spec, spec.seed + 2000, -30, -EXT - 30);
+  return [...left.buildings.reverse(), ...core.buildings, ...right.buildings];
 }
 
 type WindowCell = { x: number; y: number; o: number };
@@ -161,7 +193,8 @@ function Layer({
         const y = H - b.h;
         const tip = b.x + b.w / 2;
         return (
-          <g key={`${b.x}-${b.w}`}>
+          // Runs never overlap, so x is unique within a layer.
+          <g key={b.x}>
             <path className="sky-body" d={shape(b)} />
             <rect
               x={b.x + 4}
@@ -360,7 +393,7 @@ export function Skyline() {
         className="sky sky--back"
         focusable="false"
         preserveAspectRatio="xMidYMax slice"
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`${CITY_X} 0 ${CITY_W} ${H}`}
       >
         <defs>
           {PATTERNS.map((pattern) => (
@@ -384,7 +417,17 @@ export function Skyline() {
               ))}
             </pattern>
           ))}
-          <radialGradient id="sky-glow" cx="50%" cy="100%" r="70%">
+          {/* The same 1120 x 308 ellipse the glow always had, now in user
+              space: it reaches zero well inside the box on every side, so
+              no edge of it can ever show as a line. */}
+          <radialGradient
+            id="sky-glow"
+            cx={W / 2}
+            cy={H}
+            gradientTransform={`translate(0 ${H}) scale(1 0.275) translate(0 ${-H})`}
+            gradientUnits="userSpaceOnUse"
+            r={1120}
+          >
             <stop offset="0%" stopColor="#ff2a4a" stopOpacity="0.32" />
             <stop offset="45%" stopColor="#ff6b5e" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#ff6b5e" stopOpacity="0" />
@@ -400,9 +443,21 @@ export function Skyline() {
           </linearGradient>
         </defs>
 
-        <rect x={0} y={0} width={W} height={H} fill="url(#sky-glow)" />
+        <rect
+          x={CITY_X}
+          y={0}
+          width={CITY_W}
+          height={H}
+          fill="url(#sky-glow)"
+        />
         <Layer buildings={LAYERS.far} className="sky-layer sky-layer--far" />
-        <rect x={0} y={H - 240} width={W} height={240} fill="url(#sky-haze)" />
+        <rect
+          x={CITY_X}
+          y={H - 240}
+          width={CITY_W}
+          height={240}
+          fill="url(#sky-haze)"
+        />
         <Layer buildings={LAYERS.mid} className="sky-layer sky-layer--mid" />
       </svg>
 
@@ -431,11 +486,23 @@ export function Skyline() {
         className="sky sky--front"
         focusable="false"
         preserveAspectRatio="xMidYMax slice"
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`${CITY_X} 0 ${CITY_W} ${H}`}
       >
-        <rect x={0} y={H - 170} width={W} height={170} fill="url(#sky-haze)" />
+        <rect
+          x={CITY_X}
+          y={H - 170}
+          width={CITY_W}
+          height={170}
+          fill="url(#sky-haze)"
+        />
         <Layer buildings={LAYERS.near} className="sky-layer sky-layer--near" />
-        <rect x={0} y={H - 120} width={W} height={120} fill="url(#sky-fog)" />
+        <rect
+          x={CITY_X}
+          y={H - 120}
+          width={CITY_W}
+          height={120}
+          fill="url(#sky-fog)"
+        />
       </svg>
     </>
   );
